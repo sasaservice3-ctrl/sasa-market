@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>SASA MARKET</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1f4d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SASA MARKET">
+<meta name="claude:search" content="SASA MARKET est une marketplace de petites annonces pour le Burkina Faso, en FCFA. On y crée un compte acheteur, vendeur ou administrateur, publie des annonces avec photos, cherche, met en favoris, discute, commande et gère les commissions. Style bleu foncé et or, proche de Faso-Markets.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#12203f;--mu:#6b7690;--navy:#0b1f4d;--gold:#d4a437;--bd:#e1e6f0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1330;--card:#122049;--tx:#eef2ff;--mu:#9aa8cc;--bd:#223268;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1330;--card:#122049;--tx:#eef2ff;--mu:#9aa8cc;--bd:#223268;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:70px}
+header{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header b{color:var(--gold);letter-spacing:1px}header h1{font-size:17px;margin:0;flex:1}
+.back{background:none;border:0;color:#fff;font-size:22px}
+main{padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.ad .im{height:110px;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:36px}
+.ad img,.big img{width:100%;height:100%;object-fit:cover}
+.ad div.t{padding:8px}.ad .p{color:var(--gold);font-weight:700}.mu{color:var(--mu);font-size:13px}
+input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+button.b{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600;width:100%;margin:4px 0}
+button.g{background:var(--gold);color:#0b1f4d}button.o{background:none;border:1px solid var(--bd);color:var(--tx)}button.r{background:#b3261e}
+button.s{width:auto;padding:7px 12px;margin:2px;font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chip{white-space:nowrap;padding:7px 12px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}.chip.on{background:var(--gold);color:#0b1f4d;border-color:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav div{display:flex;width:100%;max-width:560px}nav button{flex:1;background:none;border:0;color:#b9c4e6;padding:9px 0;font-size:11px}nav button.on{color:var(--gold)}nav span{display:block;font-size:19px}
+.big{height:240px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;background:var(--bd)}.big img{flex:0 0 100%;scroll-snap-align:start}
+.msg{max-width:78%;padding:8px 11px;border-radius:12px;margin:5px 0;background:var(--card);border:1px solid var(--bd)}.msg.me{margin-left:auto;background:var(--navy);color:#fff}.msg img{max-width:100%;border-radius:8px}
+.logo{text-align:center;padding:40px 10px 10px}.logo h2{font-size:34px;margin:0;color:var(--navy)}.logo h2 b{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo h2{color:#fff}}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--bd)}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--gold);color:#0b1f4d;padding:10px 16px;border-radius:10px;z-index:9;font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left;font-size:13px}
+</style></head>
+<body><div id="app"><p style="text-align:center;padding:60px">Chargement…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const CATS=[["📱","Téléphones et accessoires"],["💻","Informatique et électronique"],["🔧","Quincaillerie et construction"],["🧱","Matériaux de construction"],["☀️","Électricité et solaire"],["🏍️","Véhicules et motos"],["👗","Mode et vêtements"],["🛋️","Maison et meubles"],["🌾","Agriculture"],["🏠","Immobilier"],["🛠️","Services"],["📦","Divers"]].map(c=>({i:c[0],n:c[1]}));
+const VILLES=["Ouagadougou","Bobo-Dioulasso","Koudougou","Ouahigouya","Banfora","Dédougou","Fada N'Gourma","Kaya","Tenkodogo","Dori","Autre"];
+let mem={};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return mem[k]??d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}};
+let D={users:[],ads:[],favs:{},msgs:[],orders:[],commission:5,free:30,fee:250,fprice:500,fdays:7,posts:[],follows:[],likes:[],comments:[],cats:CATS.slice(),seq:10};
+let me=null,st=[],cur={n:'welcome'},F0={q:'',cat:'',city:'',min:'',max:''},PH=[];
+let VID=null,EV='';const save=()=>{},$=s=>document.querySelector(s),v=id=>($('#'+id)||{}).value||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
+const U=id=>D.users.find(u=>u.id==id)||{name:'?',role:''},ME=()=>me&&D.users.find(u=>u.id==me);
+const nid=()=>++D.seq;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function go(n,p={}){st.push(cur);cur={n,...p};draw()}
+function tab(n,p={}){st=[];cur={n,...p};draw()}
+function back(){cur=st.pop()||{n:'home'};draw()}
+const unread=()=>me?D.msgs.filter(m=>m.to==me&&!m.read).length:0;
+function shell(title,body,showBack){
+ const u=ME(),tabs=[['home','🏠','Accueil'],['cats','▦','Catégories'],['feed','🎬','Vidéos'],['sell','＋','Vendre'],['msgs','💬','Messages'+(unread()?' ('+unread()+')':'')],['me','👤','Profil']];
+ return `<header>${showBack?'<button class="back" onclick="back()">‹</button>':''}<h1>${title}</h1><b>SASA</b></header><main>${body}</main>
+ <nav><div>${tabs.map(t=>`<button class="${cur.n==t[0]?'on':''}" onclick="tab('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div></nav>`}
+function draw(){if(cur.n!='cam'&&typeof stopCam=='function')stopCam();const f=S[cur.n]||S.home;$('#app').innerHTML=f();window.scrollTo(0,0)}
+const S={};
+S.welcome=()=>`<div class="logo"><h2>SASA <b>MARKET</b></h2><p class="mu">La marketplace des habitants du Burkina Faso</p></div><main>
+<button class="b g" onclick="go('auth',{mode:'login'})">Connexion</button><button class="b" onclick="go('auth',{mode:'reg'})">Créer un compte</button><button class="b o" onclick="tab('home')">Parcourir les annonces</button>${instBtn()}</main>`;
+S.auth=()=>{const m=cur.mode;return `<header><button class="back" onclick="back()">‹</button><h1>${m=='login'?'Connexion':m=='reg'?'Inscription':'Mot de passe oublié'}</h1></header><main>
+${m=='reg'?`<input id="nm" placeholder="Nom complet"><input id="ph" placeholder="Téléphone (ex: 70 00 00 00)">`:''}
+<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="${m=='forgot'?'(laisser vide)':'Mot de passe (6+ caractères)'}">
+<button class="b g" onclick="auth('${m}')">${m=='login'?'Se connecter':m=='reg'?'Créer mon compte':'Envoyer le lien par email'}</button>
+${m=='login'?`<button class="b o" onclick="cur.mode='forgot';draw()">Mot de passe oublié ?</button>`:''}
+</main>`};
+const cards=l=>l.length?`<div class="grid">${l.map(a=>`<div class="ad" style="${isFeat(a)?'border:2px solid var(--gold)':''}" onclick="go('det',{id:${a.id}})"><div class="im">${a.photos[0]?`<img src="${a.photos[0]}" alt="">`:(D.cats.find(c=>c.n==a.cat)||{i:'📦'}).i}</div><div class="t">${isFeat(a)?'<span class="tag" style="background:var(--gold);color:#0b1f4d">⭐ À la une</span>':''}<div>${esc(a.title)}${a.video?' 🎬':''}</div><div class="p">${F(a.price)}</div><div class="mu">${esc(a.city)}</div></div></div>`).join('')}</div>`:'<p class="mu">Aucune annonce.</p>';
+S.home=()=>{let l=D.ads.filter(a=>a.status=='ok'&&U(a.uid).status!='bloque');const f=F0;
+ if(f.q)l=l.filter(a=>(a.title+a.desc).toLowerCase().includes(f.q.toLowerCase()));if(f.cat)l=l.filter(a=>a.cat==f.cat);if(f.city)l=l.filter(a=>a.city==f.city);
+ if(f.min)l=l.filter(a=>a.price>=+f.min);if(f.max)l=l.filter(a=>a.price<=+f.max);l=l.slice().reverse().sort((x,y)=>isFeat(y)-isFeat(x));
+ return shell('SASA MARKET',`<input id="q" placeholder="🔍 Rechercher un produit..." value="${esc(f.q)}" oninput="F0.q=this.value;clearTimeout(window.t);window.t=setTimeout(()=>{const p=this.selectionStart;draw();const e=$('#q');e.focus();e.setSelectionRange(p,p)},300)">
+ <div class="chips"><button class="chip ${f.cat?'':'on'}" onclick="F0.cat='';draw()">Tout</button>${D.cats.map(c=>`<button class="chip ${f.cat==c.n?'on':''}" onclick="F0.cat='${esc(c.n).replace(/'/g,"\\'")}';draw()">${c.i} ${esc(c.n)}</button>`).join('')}</div>
+ <div class="card"><select onchange="F0.city=this.value;draw()"><option value="">Toutes les villes</option>${VILLES.map(c=>`<option ${f.city==c?'selected':''}>${c}</option>`).join('')}</select>
+ <div style="display:flex;gap:6px"><input type="number" placeholder="Prix min" value="${f.min}" onchange="F0.min=this.value;draw()"><input type="number" placeholder="Prix max" value="${f.max}" onchange="F0.max=this.value;draw()"></div></div>${cards(l)}`)};
+S.cats=()=>shell('Catégories',`<div class="grid">${D.cats.map((c,i)=>`<div class="card" style="text-align:center" onclick="F0.cat=D.cats[${i}].n;tab('home')"><div style="font-size:32px">${c.i}</div>${esc(c.n)}<div class="mu">${D.ads.filter(a=>a.cat==c.n&&a.status=='ok').length} annonces</div></div>`).join('')}</div>`);
+S.det=()=>{const a=D.ads.find(x=>x.id==cur.id);if(!a)return shell('Annonce','<p>Introuvable</p>',1);const s=U(a.uid),fv=me&&(D.favs[me]||[]).includes(a.id);
+ return shell('Détails',`<div class="big">${a.photos.map(p=>`<img src="${p}" alt="">`).join('')||'<div style="margin:auto;font-size:60px">📦</div>'}</div>
+ <div class="card"><h3 style="margin:0">${esc(a.title)}</h3><div class="p" style="color:var(--gold);font-size:20px;font-weight:700">${F(a.price)}</div><div class="mu">${esc(a.cat)} · ${esc(a.city)}${a.loc?' · '+esc(a.loc):''}</div><p style="white-space:pre-wrap">${esc(a.desc)}</p>
+ ${a.video&&/^https:\/\//.test(a.video)?(a.video.includes('/storage/v1/object/public/media/')?`<video src="${esc(a.video)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin-top:8px"></video>`:`<a href="${esc(a.video)}" target="_blank" rel="noopener">▶ Voir la vidéo</a>`):''}</div>
+ <div class="card" onclick="go('seller',{id:'${s.id}'})"><b>${esc(s.name)}</b> <span class="tag">Membre</span><div class="mu">Voir le profil vendeur ›</div></div>
+ <button class="b o" onclick="fav(${a.id})">${fv?'♥ Retirer des favoris':'♡ Ajouter aux favoris'}</button><button class="b o" onclick="shareA(${a.id})">↗ Partager</button>
+ ${a.uid!=me?`<button class="b g" onclick="chat(${a.id})">💬 Contacter / négocier</button><button class="b" onclick="go('order',{id:${a.id}})">🛒 Commander</button>`:`<button class="b" onclick="go('sell',{edit:${a.id}})">Modifier</button><button class="b r" onclick="delAd(${a.id})">Supprimer</button>`}`,1)};
+const need=()=>{if(!me){go('auth',{mode:'login'});toast('Connectez-vous');return 1}};
+S.fav=()=>shell('Favoris',cards(D.ads.filter(a=>(D.favs[me]||[]).includes(a.id))),1);
+// Vendre
+function fileToImg(f){return new Promise(r=>{const i=new Image,fr=new FileReader;fr.onload=()=>{i.onload=()=>{const k=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.65))};i.src=fr.result};fr.readAsDataURL(f)})}
+async function addPh(inp){for(const f of [...inp.files].slice(0,6-PH.length))PH.push(await fileToImg(f));keep();draw()}
+function keep(){cur.dr=cur.dr||{};['ti','de','pr','ca','ci','lo','vi'].forEach(k=>{const e=$('#'+k);if(e)cur.dr[k]=e.value})}
+function pickVid(i){const f=i.files[0];if(!f)return;if(f.size>40*1024*1024){i.value='';return toast('Vidéo trop lourde (max 40 Mo)')}keep();VID=f;draw()}
+S.sell=()=>{const u=ME();if(!u)return shell('Vendre',`<button class="b g" onclick="go('auth',{mode:'login'})">Connectez-vous pour vendre</button>`);
+ 
+ const a=cur.edit?D.ads.find(x=>x.id==cur.edit):{title:'',desc:'',price:'',cat:D.cats[0].n,city:u.city||VILLES[0],loc:'',video:''};if(!cur.loaded){PH=cur.edit?a.photos.slice():[];EV=cur.edit?a.video:'';VID=null;cur.loaded=1}const d=cur.dr||{};['title','desc','price','cat','city','loc'].forEach((k,i)=>{const dk=['ti','de','pr','ca','ci','lo'][i];if(d[dk]!==undefined)a[k]=d[dk]});
+ return shell(cur.edit?'Modifier':'Publier une annonce',`${cur.edit?'':feeBox()}<input id="ti" placeholder="Nom du produit" value="${esc(a.title)}"><textarea id="de" rows="4" placeholder="Description">${esc(a.desc)}</textarea><input id="pr" type="number" placeholder="Prix en FCFA" value="${esc(a.price)}">
+ <select id="ca">${D.cats.map(c=>`<option ${a.cat==c.n?'selected':''}>${esc(c.n)}</option>`).join('')}</select><select id="ci">${VILLES.map(c=>`<option ${a.city==c?'selected':''}>${c}</option>`).join('')}</select><input id="lo" placeholder="Quartier / localisation" value="${esc(a.loc)}">
+ <div class="mu">📷 Photos (max 6)</div><input type="file" accept="image/*" multiple onchange="addPh(this)">
+ <div class="mu">🎬 Vidéo (max 40 Mo)</div><input type="file" accept="video/*" onchange="pickVid(this)"><div class="mu">${VID?'Prête à envoyer : '+esc(VID.name):(EV?'Vidéo déjà ajoutée':'')}</div>${VID||EV?'<button class="b o s" onclick="VID=null;EV=\'\';keep();draw()">Retirer la vidéo</button>':''}
+ <input id="vi" placeholder="Ou coller un lien vidéo (https://...)" value="${esc(d.vi!==undefined?d.vi:(EV&&!EV.includes('/storage/v1/')?EV:''))}">
+ <div style="display:flex;gap:6px;flex-wrap:wrap">${PH.map((p,i)=>`<img src="${p}" width="70" height="70" style="object-fit:cover;border-radius:8px" onclick="keep();PH.splice(${i},1);draw()" alt="">`).join('')}</div><div class="mu">Touchez une photo pour la retirer</div>
+ <button class="b g" onclick="pub(${cur.edit||0})">${cur.edit?'Enregistrer':'Publier'}</button>`)};
+function payNum(){const a=D.users.find(x=>x.role=='admin'&&x.phone);return a?' ('+a.phone+')':''}
+function feeBox(){const u=ME();if(!u||u.role=='admin')return '';if(!D.fee)return '<div class="card">🎁 Publication gratuite</div>';const end=new Date(u.created_at).getTime()+D.free*864e5;
+ return Date.now()<end?`<div class="card">🎁 Publication gratuite jusqu'au ${new Date(end).toLocaleDateString('fr-FR')}</div>`:`<div class="card">💰 Frais de publication : ${F(D.fee)}. Après l'envoi, payez l'administrateur${payNum()} : l'annonce sera publiée dès réception du paiement.</div>`}
+const feeDue=()=>{const u=ME();return !!u&&u.role!='admin'&&D.fee>0&&Date.now()>=new Date(u.created_at).getTime()+D.free*864e5};
+async function setFee(){if(E(await SB.from('settings').upsert([{key:'free_days',value:+v('fd')||0},{key:'ad_fee',value:+v('ff')||0},{key:'feature_price',value:+v('fp')||0},{key:'feature_days',value:+v('fn')||7}])))return;await loadAll();toast('Enregistré');draw()}
+const isFeat=a=>!!a.feat&&new Date(a.feat).getTime()>Date.now();
+function featInfo(a){if(isFeat(a))return `<div class="mu">⭐ À la une jusqu'au ${new Date(a.feat).toLocaleDateString('fr-FR')}</div>`;
+ if(a.req)return `<div class="mu">⏳ Mise en avant demandée : payez ${F(D.fprice)} à l'administrateur${payNum()}. Elle commence dès réception du paiement.</div>`;
+ return a.status=='ok'?`<button class="b g s" onclick="reqFeat(${a.id})">⭐ Mettre en avant (${F(D.fprice)} / ${D.fdays} jours)</button>`:''}
+async function reqFeat(id){if(E(await SB.from('ads').update({feature_req:true}).eq('id',id)))return;await loadAll();toast('Demande envoyée');draw()}
+async function featOk(id){const t=new Date(Date.now()+D.fdays*864e5).toISOString();if(E(await SB.from('ads').update({featured_until:t,feature_req:false}).eq('id',id)))return;await loadAll();draw()}
+let DEF=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e;if(['me','welcome'].includes(cur.n))draw()});
+window.addEventListener('appinstalled',()=>{DEF=null;toast('Application installée')});
+async function inst(){if(!DEF)return toast('Menu de Chrome (3 points) > Ajouter à l\'écran d\'accueil');DEF.prompt();await DEF.userChoice;DEF=null;draw()}
+const instBtn=()=>DEF?'<button class="b g" onclick="inst()">📲 Installer l\'application</button>':'';
+let VV=null,VU='';
+const postCard=p=>{const u=U(p.uid),n=D.likes.filter(l=>l.p==p.id).length,lk=me&&D.likes.some(l=>l.p==p.id&&l.u==me),fl=me&&D.follows.some(x=>x.f==me&&x.t==p.uid);
+ return `<div class="card"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1" onclick="go('seller',{id:'${p.uid}'})">${esc(u.name)}</b>${p.uid!=me?`<button class="b s ${fl?'o':'g'}" onclick="follow('${p.uid}')">${fl?'Abonné ✓':'+ S\'abonner'}</button>`:''}</div>
+<video src="${esc(p.video)}" controls playsinline preload="metadata" style="width:100%;border-radius:12px;margin:8px 0;max-height:70vh;background:#000"></video>
+<div style="white-space:pre-wrap">${esc(p.cap)}</div><div style="margin-top:6px"><button class="b o s" id="lk${p.id}" onclick="like(${p.id})">${lk?'♥':'♡'} ${n}</button><button class="b o s" id="cb${p.id}" onclick="openC(${p.id})">💬 ${D.comments.filter(c=>c.p==p.id).length}</button><button class="b o s" onclick="shareP(${p.id})">↗ Partager</button>${p.uid==me||(ME()&&ME().role=='admin')?`<button class="b r s" onclick="delPost(${p.id})">Supprimer</button>`:''}</div><div id="cm${p.id}"></div></div>`};
+S.feed=()=>{const sub=cur.f=='sub';let l=D.posts.filter(p=>p.status=='ok'&&U(p.uid).status!='bloque');if(sub)l=l.filter(p=>me&&D.follows.some(x=>x.f==me&&x.t==p.uid));
+ return shell('Vidéos',`<div class="chips"><button class="chip ${sub?'':'on'}" onclick="cur.f='';draw()">Pour vous</button><button class="chip ${sub?'on':''}" onclick="cur.f='sub';draw()">Abonnements</button></div><button class="b g" onclick="VV=null;go('vpost')">🎬 Publier une vidéo</button>${l.map(postCard).join('')||'<p class="mu">Aucune vidéo pour le moment.</p>'}`)};
+const vprev=()=>VV?`<video src="${VU}" controls playsinline style="width:100%;border-radius:12px;margin:6px 0"></video><div class="mu">${esc(VV.name)}</div>`:'';
+S.vpost=()=>{if(!ME())return shell('Vidéo',`<button class="b g" onclick="go('auth',{mode:'login'})">Connectez-vous</button>`,1);
+ return shell('Publier une vidéo',`<button class="b g" onclick="go('cam')">🎥 Filmer dans l'application (avec filtres)</button><div class="mu">Ou choisir une vidéo (max 40 Mo)</div><input type="file" accept="video/*" onchange="pickV(this)"><div class="mu">Ou filmer avec l'appareil du téléphone</div><input type="file" accept="video/*" capture="environment" onchange="pickV(this)"><div id="vp">${vprev()}</div><textarea id="vc" rows="3" placeholder="Description de la vidéo"></textarea><button class="b g" onclick="postVid()">Publier</button>`,1)};
+function pickV(i){const f=i.files[0];if(!f)return;if(f.size>41943040){i.value='';return toast('Vidéo trop lourde (max 40 Mo)')}VV=f;VU=URL.createObjectURL(f);$('#vp').innerHTML=vprev()}
+async function postVid(){if(!VV)return toast('Choisissez une vidéo');toast('Envoi de la vidéo...');try{const ex=((VV.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,''))||'mp4',pa=me+'/v-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ex,r0=await sc().upload(pa,VV,{contentType:VV.type||'video/mp4'});if(r0.error)throw r0.error;const url=sc().getPublicUrl(pa).data.publicUrl,r=await SB.from('posts').insert({user_id:me,caption:v('vc'),video_url:url});if(r.error)throw r.error;VV=null;await loadAll();toast('Vidéo publiée');tab('feed')}catch(e){toast(e.message||'Erreur')}}
+async function follow(id){if(need())return;if(id==me)return;const on=D.follows.some(x=>x.f==me&&x.t==id),r=on?await SB.from('follows').delete().eq('follower_id',me).eq('followed_id',id):await SB.from('follows').insert({follower_id:me,followed_id:id});if(E(r))return;await loadAll();draw()}
+async function like(id){if(need())return;const on=D.likes.some(l=>l.p==id&&l.u==me),r=on?await SB.from('likes').delete().eq('post_id',id).eq('user_id',me):await SB.from('likes').insert({post_id:id,user_id:me});if(E(r))return;if(on)D.likes=D.likes.filter(l=>!(l.p==id&&l.u==me));else D.likes.push({p:id,u:me});const el=$('#lk'+id);if(el)el.textContent=(on?'♡ ':'♥ ')+D.likes.filter(l=>l.p==id).length}
+async function delPost(id){if(!confirm('Supprimer cette vidéo ?'))return;if(E(await SB.from('posts').delete().eq('id',id)))return;await loadAll();draw()}
+S.seller=()=>{const s=U(cur.id),fo=D.follows.filter(x=>x.t==s.id).length,fg=D.follows.filter(x=>x.f==s.id).length,fl=me&&D.follows.some(x=>x.f==me&&x.t==s.id),ps=D.posts.filter(p=>p.uid==s.id&&p.status=='ok');
+ return shell('Profil',`<div class="card"><h3 style="margin:0">${esc(s.name)}</h3><div class="mu">${esc(s.city||'')}</div><div style="margin:8px 0"><b>${fo}</b> abonnés · <b>${fg}</b> abonnements · <b>${ps.length}</b> vidéos</div>${s.id!=me?`<button class="b ${fl?'o':'g'}" onclick="follow('${s.id}')">${fl?'Abonné ✓':'+ S\'abonner'}</button>`:''}</div>${ps.map(postCard).join('')}<h3>Annonces</h3>${cards(D.ads.filter(a=>a.uid==s.id&&a.status=='ok'))}`,1)};
+let CAMS=null,CAMR=null,CAMF='none',CAMCH=[],CAMT=0,CAMFACE='environment',RAF=0,CAMTM=null;
+const FILTERS=[['Normal','none'],['N&B','grayscale(1)'],['Sépia','sepia(.8)'],['Chaud','sepia(.3) saturate(1.5) hue-rotate(-10deg)'],['Froid','saturate(1.2) hue-rotate(20deg) brightness(1.05)'],['Contraste','contrast(1.4) saturate(1.2)'],['Vif','saturate(2)'],['Doux','blur(1px) brightness(1.1)']];
+S.cam=()=>{setTimeout(startCam,60);return shell('Filmer',`<canvas id="cv" style="width:100%;max-height:60vh;background:#000;border-radius:12px"></canvas><video id="pv" playsinline muted style="display:none"></video>
+<div class="chips" style="margin-top:8px">${FILTERS.map((f,i)=>`<button class="chip ${f[1]==CAMF?'on':''}" onclick="setF(${i})">${f[0]}</button>`).join('')}</div>
+<div class="mu" id="ct">Démarrage de la caméra...</div><button class="b g" id="rb" onclick="recToggle()">● Enregistrer</button><button class="b o" onclick="flip()">🔄 Changer de caméra</button>`,1)};
+async function startCam(){stopCam();const ct=$('#ct');if(!navigator.mediaDevices||!window.MediaRecorder){if(ct)ct.textContent='Caméra non prise en charge ici : utilisez « Filmer avec l\'appareil du téléphone » dans Publier une vidéo.';return}
+ try{CAMS=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAMFACE,width:{ideal:720},height:{ideal:1280}},audio:true});const pv=$('#pv');pv.srcObject=CAMS;await pv.play();const cv=$('#cv'),cx=cv.getContext('2d');
+ const loop=()=>{if(!CAMS)return;const w=pv.videoWidth,h=pv.videoHeight;if(w&&(cv.width!=w||cv.height!=h)){cv.width=w;cv.height=h}cx.filter=CAMF;cx.drawImage(pv,0,0,cv.width,cv.height);RAF=requestAnimationFrame(loop)};loop();if(ct)ct.textContent='Prêt'}
+ catch(e){if(ct)ct.textContent='Caméra ou micro refusé : autorisez-les pour ce site dans Chrome ('+(e.name||'erreur')+')'}}
+function stopCam(){cancelAnimationFrame(RAF);if(CAMR&&CAMR.state!='inactive'){try{CAMR.onstop=null;CAMR.stop()}catch(e){}}CAMR=null;clearInterval(CAMTM);if(CAMS){CAMS.getTracks().forEach(t=>t.stop());CAMS=null}}
+const setF=i=>{CAMF=FILTERS[i][1];document.querySelectorAll('.chips .chip').forEach((b,j)=>b.classList.toggle('on',j==i))};
+function flip(){if(CAMR&&CAMR.state=='recording')return toast('Arrêtez d\'abord l\'enregistrement');CAMFACE=CAMFACE=='environment'?'user':'environment';startCam()}
+function recToggle(){const b=$('#rb'),ct=$('#ct');if(CAMR&&CAMR.state=='recording'){CAMR.stop();return}
+ if(!CAMS)return toast('Caméra non prête');const cv=$('#cv'),out=new MediaStream([...cv.captureStream(30).getVideoTracks(),...CAMS.getAudioTracks()]);
+ const mt=['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';CAMCH=[];
+ CAMR=new MediaRecorder(out,mt?{mimeType:mt,videoBitsPerSecond:1500000}:{videoBitsPerSecond:1500000});
+ CAMR.ondataavailable=e=>{if(e.data.size)CAMCH.push(e.data)};
+ CAMR.onstop=()=>{clearInterval(CAMTM);const type=(CAMR&&CAMR.mimeType)||mt||'video/webm',ex=type.includes('mp4')?'mp4':'webm',bl=new Blob(CAMCH,{type});if(bl.size>41943040){toast('Vidéo trop lourde, filmez moins longtemps');return}VV=new File([bl],'camera-'+Date.now()+'.'+ex,{type});VU=URL.createObjectURL(VV);toast('Vidéo prête');tab('vpost')};
+ CAMR.start(1000);CAMT=0;b.textContent='■ Arrêter';CAMTM=setInterval(()=>{CAMT++;ct.textContent='● '+CAMT+' s (max 60 s)';if(CAMT>=60)CAMR.stop()},1000)}
+const renderC=id=>{const l=D.comments.filter(c=>c.p==id);return `${l.map(c=>`<div style="margin:6px 0"><b>${esc(U(c.u).name)}</b> ${esc(c.b)}${c.u==me||(ME()&&ME().role=='admin')?` <span class="mu" onclick="delC(${c.id},${id})">✕</span>`:''}</div>`).join('')||'<div class="mu">Aucun commentaire.</div>'}<div style="display:flex;gap:6px"><input id="ci${id}" placeholder="Écrire un commentaire..."><button class="b g s" onclick="sendC(${id})">Envoyer</button></div>`};
+function openC(id){const el=$('#cm'+id);if(el.innerHTML){el.innerHTML='';return}el.innerHTML=renderC(id)}
+async function refreshC(id){const r=await SB.from('comments').select('*').eq('post_id',id).order('id');if(r.error)return;D.comments=D.comments.filter(c=>c.p!=id).concat((r.data||[]).map(x=>({id:x.id,p:x.post_id,u:x.user_id,b:x.body})));const el=$('#cm'+id);if(el)el.innerHTML=renderC(id);const b=$('#cb'+id);if(b)b.textContent='💬 '+D.comments.filter(c=>c.p==id).length}
+async function sendC(id){if(need())return;const t=v('ci'+id).trim();if(!t)return;if(E(await SB.from('comments').insert({post_id:id,user_id:me,body:t})))return;await refreshC(id)}
+async function delC(cid,id){if(E(await SB.from('comments').delete().eq('id',cid)))return;await refreshC(id)}
+async function share(t,x,h){const url=location.href.split('#')[0]+h;try{if(navigator.share)await navigator.share({title:t,text:x,url});else{await navigator.clipboard.writeText(url);toast('Lien copié')}}catch(e){}}
+const shareP=id=>{const p=D.posts.find(x=>x.id==id);if(p)share('SASA MARKET',(p.cap||'Vidéo')+' - par '+U(p.uid).name,'#v'+id)};
+const shareA=id=>{const a=D.ads.find(x=>x.id==id);if(a)share(a.title+' - '+F(a.price),'Annonce sur SASA MARKET','#a'+id)};
+S.post=()=>{const p=D.posts.find(x=>x.id==cur.id);return shell('Vidéo',p?postCard(p):'<p class="mu">Vidéo introuvable</p>',1)};
+// Messagerie
+const tid=(a,x,y)=>a+'-'+[String(x),String(y)].sort().join('-');
+function chat(a){if(need())return;const ad=D.ads.find(x=>x.id==a);go('chat',{ad:a,other:ad.uid})}
+S.chat=()=>{const t=tid(cur.ad,me,cur.other),ad=D.ads.find(a=>a.id==cur.ad)||{title:'?'};D.msgs.forEach(m=>{if(m.t==t&&m.to==me&&!m.read){m.read=1;SB.from('messages').update({read:true}).eq('id',m.id).then(()=>{})}});save();
+ return shell(esc(U(cur.other).name),`<div class="card mu">Annonce : ${esc(ad.title)} (${F(ad.price)})</div>${D.msgs.filter(m=>m.t==t).map(m=>`<div class="msg ${m.from==me?'me':''}">${m.img?`<img src="${m.img}" alt="">`:''}${esc(m.txt)}</div>`).join('')}
+ <div style="display:flex;gap:6px"><input id="mt" placeholder="Message ou offre de prix..."><button class="b s" onclick="send()">Envoyer</button></div><input type="file" accept="image/*" onchange="sendImg(this)"><button class="b o" onclick="offer()">💰 Proposer un prix</button>`,1)};
+const send=()=>{if(v('mt').trim())pushMsg({txt:v('mt').trim()})},offer=()=>{const p=prompt?'':'';const x=v('mt').replace(/\D/g,'');if(!x)return toast('Écrivez le prix dans le champ puis touchez Proposer');pushMsg({txt:'💰 Je propose '+F(x)})};
+async function sendImg(i){if(i.files[0])pushMsg({img:await fileToImg(i.files[0])})}
+S.msgs=()=>{if(!me)return shell('Messages',`<button class="b g" onclick="go('auth',{mode:'login'})">Connectez-vous</button>`);const th={};D.msgs.filter(m=>m.from==me||m.to==me).forEach(m=>th[m.t]=m);
+ return shell('Messages',Object.values(th).reverse().map(m=>{const o=m.from==me?m.to:m.from;return `<div class="card" onclick="go('chat',{ad:${m.ad},other:'${o}'})"><b>${esc(U(o).name)}</b> ${m.to==me&&!m.read?'🔵':''}<div class="mu">${esc((m.txt||'📷 Photo').slice(0,60))}</div></div>`}).join('')||'<p class="mu">Aucune discussion.</p>')};
+// Commandes
+S.order=()=>{const a=D.ads.find(x=>x.id==cur.id);if(need())return'';return shell('Commander',`<div class="card"><b>${esc(a.title)}</b><div>${F(a.price)}</div></div><input id="qt" type="number" min="1" value="1" placeholder="Quantité"><input id="ad" placeholder="Adresse de livraison / ville">
+ <select id="py"><option value="cash">Paiement à la livraison</option><option value="om">Orange Money (bientôt)</option><option value="mm">Moov Money (bientôt)</option><option value="cm">Coris Money (bientôt)</option></select>
+ <p class="mu">Les paiements mobile money nécessitent un contrat marchand avec l'opérateur : ils seront activés avec l'intégration officielle. Pour l'instant, la commande est enregistrée sans paiement en ligne.</p><button class="b g" onclick="mkOrder(${a.id})">Confirmer la commande</button>`,1)};
+const ST=['nouvelle','confirmée','livrée','annulée'];
+S.orders=()=>{const l=D.orders.filter(o=>o.buyer==me||o.seller==me).reverse();return shell('Commandes',l.map(o=>`<div class="card"><b>${esc(o.title)}</b> ×${o.q}<div>${F(o.tot)} <span class="tag">${esc(o.status)}</span></div><div class="mu">${o.buyer==me?'Vendeur : '+esc(U(o.seller).name):'Acheteur : '+esc(U(o.buyer).name)} · ${esc(o.addr)}</div>
+ ${o.seller==me&&o.status!='livrée'?ST.map(s=>`<button class="b o s" onclick="setSt(${o.id},'${s}')">${s}</button>`).join(''):''}</div>`).join('')||'<p class="mu">Aucune commande.</p>',1)};
+// Profil
+S.me=()=>{const u=ME();if(!u)return shell('Profil',`<button class="b g" onclick="go('auth',{mode:'login'})">Connexion</button><button class="b" onclick="go('auth',{mode:'reg'})">Inscription</button>`);
+ return shell('Profil',`<div class="card"><b>${esc(u.name)}</b> <span class="tag">${u.role=='admin'?'admin':'membre'}</span><div class="mu">${esc(u.email)}</div></div>
+ <input id="pn" value="${esc(u.name)}" placeholder="Nom"><input id="pp" value="${esc(u.phone||'')}" placeholder="Téléphone"><select id="pc">${VILLES.map(c=>`<option ${u.city==c?'selected':''}>${c}</option>`).join('')}</select><input id="pw2" type="password" placeholder="Nouveau mot de passe (optionnel)">
+ <button class="b g" onclick="saveP()">Enregistrer le profil</button><button class="b" onclick="go('seller',{id:'${u.id}'})">👤 Mon profil public</button>${instBtn()}<button class="b" onclick="go('fav')">♥ Mes favoris</button><button class="b" onclick="go('orders')">📦 Mes commandes</button>
+ <button class="b" onclick="go('mine')">Mes annonces</button>${u.role=='admin'?`<button class="b g" onclick="go('admin')">⚙ Tableau de bord admin</button>`:''}<button class="b o" onclick="logout()">Déconnexion</button>`)};
+S.mine=()=>shell('Mes annonces',D.ads.filter(a=>a.uid==me).map(a=>`<div class="card"><b>${esc(a.title)}</b> ${F(a.price)} <span class="tag">${a.status=='attente_paiement'?'⏳ en attente de paiement':a.status}</span>${a.status=='attente_paiement'?`<div class="mu">Payez ${F(D.fee)} (Orange Money ou Moov Money) à l'administrateur${payNum()} pour publier cette annonce.</div>`:''}${featInfo(a)}<br><button class="b o s" onclick="go('sell',{edit:${a.id}})">Modifier</button><button class="b r s" onclick="delAd(${a.id})">Supprimer</button></div>`).join('')||'<p class="mu">Aucune annonce.</p>',1);
+// Admin
+S.admin=()=>{const u=ME();if(!u||u.role!='admin')return shell('Admin','<p>Accès refusé</p>',1);const com=D.orders.filter(o=>o.status!='annulée').reduce((s,o)=>s+o.com,0),ca=D.orders.filter(o=>o.status!='annulée').reduce((s,o)=>s+o.tot,0);
+ return shell('Administration',`<div class="grid"><div class="card"><b>${D.users.length}</b><div class="mu">Utilisateurs</div></div><div class="card"><b>${D.ads.length}</b><div class="mu">Annonces</div></div><div class="card"><b>${D.orders.length}</b><div class="mu">Commandes</div></div><div class="card"><b>${F(com)}</b><div class="mu">Commissions</div></div></div><div class="card mu">Volume de ventes : ${F(ca)}</div>
+ <div class="card"><b>Publication</b><div class="mu">Jours gratuits après inscription</div><input id="fd" type="number" value="${D.free}"><div class="mu">Frais par publication (FCFA)</div><input id="ff" type="number" value="${D.fee}"><div class="mu">Mettre 0 = publication gratuite sans limite</div><div class="mu">Prix « À la une » (FCFA)</div><input id="fp" type="number" value="${D.fprice}"><div class="mu">Durée « À la une » (jours)</div><input id="fn" type="number" value="${D.fdays}"><button class="b g" onclick="setFee()">Enregistrer</button></div><div class="card"><b>Commission (%)</b><input id="cm" type="number" step="0.5" value="${D.commission}"><button class="b g" onclick="setCom()">Enregistrer</button></div>
+ <div class="card"><b>Utilisateurs</b>${D.users.filter(x=>x.role!='admin').map(x=>`<div style="margin:8px 0">${esc(x.name)} <span class="tag">${x.role} · ${x.status}</span><br>${x.role=='vendeur'&&x.status=='attente'?`<button class="b s g" onclick="usr('${x.id}','ok')">Approuver</button><button class="b s r" onclick="usr('${x.id}','refuse')">Refuser</button>`:''}${x.status!='bloque'?`<button class="b s o" onclick="usr('${x.id}','bloque')">Bloquer</button>`:`<button class="b s o" onclick="usr('${x.id}','ok')">Débloquer</button>`}</div>`).join('')||'<span class="mu"> Aucun</span>'}</div>
+ <div class="card"><b>Annonces</b>${D.ads.map(a=>`<div style="margin:8px 0">${esc(a.title)} <span class="tag">${a.status}</span> <span class="mu">${esc(U(a.uid).name)}</span><br><button class="b s g" onclick="adS(${a.id},'ok')">${a.status=='attente_paiement'?'Paiement reçu : publier':'Valider'}</button><button class="b s o" onclick="adS(${a.id},'masque')">Masquer</button><button class="b s r" onclick="adX(${a.id})">Supprimer</button><button class="b s g" onclick="featOk(${a.id})">${a.req?'⭐ Paiement reçu : mettre en avant':'⭐ Mettre à la une'}</button></div>`).join('')||'<span class="mu"> Aucune</span>'}</div>
+ <div class="card"><b>Vidéos</b>${D.posts.map(p=>`<div style="margin:8px 0">${esc(U(p.uid).name)} : ${esc(p.cap.slice(0,40))}<br><button class="b s r" onclick="delPost(${p.id})">Supprimer</button></div>`).join('')||'<span class="mu"> Aucune</span>'}</div><div class="card"><b>Catégories</b>${D.cats.map((c,i)=>`<div>${c.i} ${esc(c.n)} <button class="b s o" onclick="delCat(${i})">✕</button></div>`).join('')}<input id="nc" placeholder="Nouvelle catégorie"><button class="b" onclick="addCat()">Ajouter</button></div>
+ <div class="card"><b>Commandes</b><table><tr><th>Produit</th><th>Total</th><th>Comm.</th><th>Statut</th></tr>${D.orders.map(o=>`<tr><td>${esc(o.title)}</td><td>${F(o.tot)}</td><td>${F(o.com)}</td><td>${esc(o.status)}</td></tr>`).join('')}</table></div>`,1)};
+const SB=supabase.createClient('https://qjyajqsbxknxuzjyrcay.supabase.co','sb_publishable_s5skM1BIRSwGfa6riJBYiA_Xy0tj5w4');
+const sc=()=>SB.storage.from('media'),E=r=>{if(r.error){toast(r.error.message);return 1}};
+async function up(d){if(!String(d).startsWith('data:'))return d;const b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const p=me+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.jpg',r=await sc().upload(p,new Blob([a],{type:'image/jpeg'}),{contentType:'image/jpeg'});if(r.error)throw r.error;return sc().getPublicUrl(p).data.publicUrl}
+async function loadAll(){try{
+ const N={data:[]},[c,s,p,a,f,m,o,po,fo,li,co]=await Promise.all([SB.from('categories').select('*').order('id'),SB.from('settings').select('*'),SB.from('profiles').select('*'),SB.from('ads').select('*').order('id'),me?SB.from('favorites').select('ad_id'):N,me?SB.from('messages').select('*').order('id'):N,me?SB.from('orders').select('*').order('id'):N,SB.from('posts').select('*').order('id',{ascending:false}),SB.from('follows').select('*'),SB.from('likes').select('*'),SB.from('comments').select('*').order('id')]);
+ if(c.data&&c.data.length)D.cats=c.data.map(x=>({id:x.id,i:x.icon,n:x.name}));
+ const st0={};(s.data||[]).forEach(x=>st0[x.key]=+x.value);D.commission=st0.commission_pct??5;D.free=st0.free_days??30;D.fee=st0.ad_fee??250;D.fprice=st0.feature_price??500;D.fdays=st0.feature_days??7;
+ D.users=(p.data||[]).map(x=>({...x,email:''}));
+ const cn={};D.cats.forEach(x=>cn[x.id]=x.n);
+ D.ads=(a.data||[]).map(x=>({id:x.id,uid:x.seller_id,title:x.title,desc:x.description||'',price:x.price,cat:cn[x.category_id]||'Divers',city:x.city||'',loc:x.location||'',video:x.video_url||'',photos:x.photos||[],status:x.status,fee:x.fee_status,feat:x.featured_until,req:x.feature_req}));
+ D.favs={};if(me)D.favs[me]=(f.data||[]).map(x=>x.ad_id);
+ D.msgs=(m.data||[]).map(x=>({id:x.id,t:tid(x.ad_id,x.sender_id,x.receiver_id),ad:x.ad_id,from:x.sender_id,to:x.receiver_id,txt:x.body||'',img:x.image_url,read:x.read}));
+ D.orders=(o.data||[]).map(x=>({id:x.id,ad:x.ad_id,title:x.title,buyer:x.buyer_id,seller:x.seller_id,q:x.qty,tot:x.total,com:x.commission_amount,rate:x.commission_pct,addr:x.address,py:x.payment_method,status:x.status}));
+ D.posts=(po.data||[]).map(x=>({id:x.id,uid:x.user_id,cap:x.caption||'',video:x.video_url,status:x.status}));D.follows=(fo.data||[]).map(x=>({f:x.follower_id,t:x.followed_id}));D.likes=(li.data||[]).map(x=>({p:x.post_id,u:x.user_id}));D.comments=(co.data||[]).map(x=>({id:x.id,p:x.post_id,u:x.user_id,b:x.body}));
+ const u=D.users.find(x=>x.id==me);if(u)u.email=(await SB.auth.getUser()).data.user.email;
+}catch(e){toast('Connexion impossible')}}
+async function auth(m){const e=v('em').trim().toLowerCase(),p=v('pw');
+ if(m=='forgot'){if(!e)return toast('Email requis');const r=await SB.auth.resetPasswordForEmail(e);return toast(r.error?r.error.message:'Email envoyé : vérifiez votre boîte')}
+ if(!e||p.length<6)return toast('Email et mot de passe (6+) requis');let r;
+ if(m=='reg'){if(!v('nm'))return toast('Nom requis');r=await SB.auth.signUp({email:e,password:p,options:{data:{name:v('nm'),phone:v('ph'),role:v('rl')}}});if(!r.error&&!r.data.session)return toast('Compte créé : confirmez votre email puis connectez-vous')}
+ else r=await SB.auth.signInWithPassword({email:e,password:p});
+ if(E(r))return;me=r.data.user.id;await loadAll();const u=ME();
+ if(u&&u.status=='bloque'){await SB.auth.signOut();me=null;return toast('Compte bloqué')}tab('home')}
+async function logout(){await SB.auth.signOut();me=null;D.favs={};D.msgs=[];D.orders=[];tab('welcome')}
+async function fav(id){if(need())return;const l=D.favs[me]=D.favs[me]||[],i=l.indexOf(id),r=i<0?await SB.from('favorites').insert({user_id:me,ad_id:id}):await SB.from('favorites').delete().eq('ad_id',id).eq('user_id',me);if(E(r))return;i<0?l.push(id):l.splice(i,1);draw()}
+async function delAd(id){if(!confirm('Supprimer cette annonce ?'))return;if(E(await SB.from('ads').delete().eq('id',id)))return;await loadAll();toast('Annonce supprimée');tab('home')}
+async function pub(id){if(!v('ti')||!+v('pr'))return toast('Nom et prix requis');toast('Envoi en cours...');try{if(!PH.length&&!VID&&!EV&&!v('vi'))return toast('Ajoutez au moins une photo ou une vidéo');const ph=[];for(const p of PH)ph.push(await up(p));let vu=EV||v('vi');if(VID){toast('Envoi de la vidéo...');const ex=((VID.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,''))||'mp4',pa=me+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ex,r0=await sc().upload(pa,VID,{contentType:VID.type||'video/mp4'});if(r0.error)throw r0.error;vu=sc().getPublicUrl(pa).data.publicUrl}const c=D.cats.find(x=>x.n==v('ca')),o={title:v('ti').trim(),description:v('de'),price:+v('pr'),category_id:c&&c.id,city:v('ci'),location:v('lo'),video_url:vu,photos:ph},r=id?await SB.from('ads').update(o).eq('id',id):await SB.from('ads').insert({...o,seller_id:me});if(r.error)throw r.error;PH=[];VID=null;EV='';const due=!id&&feeDue();await loadAll();if(due){toast('Enregistrée : paiement de '+D.fee+' FCFA requis');tab('mine')}else{toast('Annonce enregistrée');tab('home')}}catch(e){toast(e.message||'Erreur')}}
+async function pushMsg(o){try{const img=o.img?await up(o.img):null,r=await SB.from('messages').insert({ad_id:cur.ad,sender_id:me,receiver_id:cur.other,body:o.txt||'',image_url:img});if(r.error)throw r.error;await loadAll();draw()}catch(e){toast(e.message)}}
+async function mkOrder(id){const py={cash:'cash',om:'orange_money',mm:'moov_money',cm:'coris_money'}[v('py')]||'cash';if(E(await SB.from('orders').insert({ad_id:id,qty:Math.max(1,+v('qt')||1),address:v('ad'),payment_method:py})))return;await loadAll();toast('Commande envoyée');tab('orders')}
+async function setSt(id,s){if(E(await SB.from('orders').update({status:s}).eq('id',id)))return;await loadAll();draw()}
+async function saveP(){const u=ME();if(E(await SB.from('profiles').update({name:v('pn')||u.name,phone:v('pp'),city:v('pc')}).eq('id',me)))return;if(v('pw2').length>=6)await SB.auth.updateUser({password:v('pw2')});await loadAll();toast('Profil mis à jour')}
+const usr=async(id,s)=>{if(E(await SB.from('profiles').update({status:s}).eq('id',id)))return;await loadAll();draw()},
+adS=async(id,s)=>{const A=D.ads.find(x=>x.id==id)||{};if(E(await SB.from('ads').update(s=='ok'&&A.fee=='a_payer'?{status:s,fee_status:'paye'}:{status:s}).eq('id',id)))return;await loadAll();draw()},
+adX=async id=>{if(E(await SB.from('ads').delete().eq('id',id)))return;await loadAll();draw()};
+async function setCom(){if(E(await SB.from('settings').update({value:+v('cm')||0}).eq('key','commission_pct')))return;await loadAll();toast('Commission enregistrée')}
+async function addCat(){if(!v('nc'))return;if(E(await SB.from('categories').insert({name:v('nc'),icon:'🏷️'})))return;await loadAll();draw()}
+async function delCat(i){if(E(await SB.from('categories').delete().eq('id',D.cats[i].id)))return;await loadAll();draw()}
+SB.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY'){const p=prompt('Nouveau mot de passe (6+ caractères)');if(p&&p.length>=6)SB.auth.updateUser({password:p}).then(()=>toast('Mot de passe changé'))}});
+(async()=>{const s=(await SB.auth.getSession()).data.session;me=s?s.user.id:null;await loadAll();const hh=location.hash,mv=hh.match(/^#v(\d+)$/),ma=hh.match(/^#a(\d+)$/);cur=mv?{n:'post',id:+mv[1]}:ma?{n:'det',id:+ma[1]}:{n:me?'home':'welcome'};draw();
+ SB.channel('m').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async p=>{if(p.new.receiver_id==me){await loadAll();toast('Nouveau message');draw()}}).subscribe()})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
